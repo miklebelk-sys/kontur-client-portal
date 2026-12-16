@@ -1,0 +1,18 @@
+# В учебный архив и в образ не должны попадать локальные данные и секреты.
+runtime/
+.env
+*.sqlite3
+REPORT.txt
+__pycache__/
+*.pyc
+.git/
+.gitignore
+Запустить.cmd
+Проверки.txt
+brief.txt
+API.txt
+README.txt
+AGENTS.md
+Dockerfile
+docker-compose.yml
+.dockerignore

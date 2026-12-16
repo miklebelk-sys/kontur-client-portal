@@ -1,0 +1,24 @@
+# Локальный запуск учебного портала в Docker Compose.
+# Адрес всегда http://127.0.0.1:8775 — server.py сверяет Host и Origin с ним.
+services:
+  portal:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: kvd04-portal:local
+    container_name: kvd04-portal
+    # Привязка только к петле хоста: портал рассчитан на один компьютер.
+    # Снаружи порт 8775, внутри socat слушает 8776 и проксирует на server.py (8775).
+    ports:
+      - "127.0.0.1:8775:8776"
+    environment:
+      PORTAL_PORT: "8775"
+      PORTAL_PUBLIC_PORT: "8776"
+      # Только для первого запуска: пароль берётся из окружения хоста и не записывается.
+      PORTAL_TRAINING_PASSWORD: "${PORTAL_TRAINING_PASSWORD:-}"
+    volumes:
+      # Заявки, сообщения и сессии переживают перезапуск контейнера.
+      - ./runtime:/app/runtime
+    # Перезапуск только при сбое сервера; при незаданном пароле контейнер остановится.
+    restart: on-failure
+    stop_grace_period: 10s
